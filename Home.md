@@ -34,7 +34,7 @@ Fuse calculator:
 
 AVR's bootloader starts the user program upon power on.
 
-AVR's bootloader can read the data from serial/USB to update the user program upon reset.
+AVR's bootloader can read the data via serial/USB to update the user program upon reset. -- DFU
 
 The bootloader is located at the bottom of flash memory space.
 
@@ -56,9 +56,10 @@ Key numbers
 
 ### Serial AVRs
 
-ATmega164p                    Flash 16KiB
-ATmega328p                    Flash 32KiB
+* ATmega164p                    Flash 16KiB
+* ATmega328p                    Flash 32KiB
 
+Bootloader:
 
 * 2KiB:  Standard stk500 and old arduino (Bare chip comes with this)
 * 512B:  Optiboot used by the new arduino uno
@@ -67,20 +68,22 @@ Both of these are available in the arduino package
 
 ### USB AVRs
 
-ATmega32u4 (Teensy, Leonardo) Flash 32KiB
-ATmega8u2  (Uno serial)       Flash  8KiB
+* ATmega32u4 (Teensy, Leonardo) Flash 32KiB
+* ATmega8u2  (Uno serial)       Flash  8KiB
+
+Bootloader:
 
 *  2KiB:  DFU (Bare chip comes with this) (provided by arduino package)
 *  ?KiB??:  LUFA CDC/DFU/HID (http://www.fourwalledcubicle.com/LUFA.php)
-*  512B:  Teensy (striped down functionality, proprietary)
-*  512B:  nanoBoot (teensy compatible, https://github.com/volium/nanoBoot )
+*  512B:  Teensy (striped down firmware, proprietary)
+*  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
 
-### Uploader on PC
+### Uploader on the host PC
 
-Flash needs to be 
+Flash needs to be updated by uploader program on the host PC
 
-* dfu-programmer -- standard (deb)
-* teensy_loader_cli -- for teensy
+* dfu-programmer -- standard DFU firmware
+* teensy_loader_cli -- for teensy firmware
     * Need libusb-dev to compile
         * https://www.pjrc.com/teensy/loader_cli.html
         * https://github.com/PaulStoffregen/teensy_loader_cli
