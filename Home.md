@@ -66,6 +66,10 @@ Bootloader:
 
 Both of these are available in the arduino package
 
+For 32KiB chip:
+2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
+512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+
 ### USB AVRs
 
 * ATmega32u4 (Teensy, Leonardo) Flash 32KiB
@@ -78,12 +82,22 @@ Bootloader:
 *  512B:  Teensy (striped down firmware, proprietary)
 *  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
 
+For 32KiB chip: (JTAG enabled)
+
+* 2KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x99:m -U efuse:w:0xf3:m
+* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x9d:m -U efuse:w:0xf3:m
+
+For 8KiB chip:
+
+* 2KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xd9:m -U efuse:w:0xf4:m
+* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xdd:m -U efuse:w:0xf4:m
+
 ### Uploader on the host PC
 
-Flash needs to be updated by uploader program on the host PC
+Flash needs to be updated by uploader program on the host PC via serial/USB.
 
-* dfu-programmer -- standard DFU firmware
-* teensy_loader_cli -- for teensy firmware
+* dfu-programmer -- standard DFU firmware  (2KiB)
+* teensy_loader_cli -- for teensy firmware (512B)
     * Need libusb-dev to compile
         * https://www.pjrc.com/teensy/loader_cli.html
         * https://github.com/PaulStoffregen/teensy_loader_cli
