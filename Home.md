@@ -71,9 +71,10 @@ Both of these are available in the arduino package
 
 For 32KiB chip, avrdude setting:
 
-* 4KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
-* 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdb:m -U efuse:w:0xff:m
-* 1KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+* 4KiB firmware: -U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m (UNO)
+
+* 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdb:m -U efuse:w:0xff:m ?
+* 1KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m ?
 * 512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdf:m -U efuse:w:0xff:m
 
 Use Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
