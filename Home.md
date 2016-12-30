@@ -53,6 +53,10 @@ Key numbers
 64KiB          10000H
 ```
 
+1 word = 2 byte
+
+<!> Size needs to be verified with bin file.
+
 ### Serial AVRs
 
 * ATmega164p                    Flash 16KiB
@@ -67,8 +71,10 @@ Both of these are available in the arduino package
 
 For 32KiB chip, avrdude setting:
 
-* 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
-* 512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+* 4KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
+* 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdb:m -U efuse:w:0xff:m
+* 1KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+* 512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdf:m -U efuse:w:0xff:m
 
 Use Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
 
@@ -96,13 +102,13 @@ Bootloader:
 
 For 32KiB chip: (JTAG enabled)
 
-* 2KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x99:m -U efuse:w:0xf3:m
-* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x9d:m -U efuse:w:0xf3:m
+* 4KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x99:m -U efuse:w:0xf3:m
+* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x9f:m -U efuse:w:0xf3:m
 
 For 8KiB chip:
 
-* 2KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xd9:m -U efuse:w:0xf4:m
-* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xdd:m -U efuse:w:0xf4:m
+* 4KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xd9:m -U efuse:w:0xf4:m
+* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xdf:m -U efuse:w:0xf4:m
 
 NOTE: V-USB means software emulated USB on non-hardware-USB capability chip. https://deskthority.net/workshop-f7/bootloaders-t7608.html
 
