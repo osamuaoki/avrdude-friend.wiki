@@ -18,7 +18,6 @@ AVR chips can be programmed in 3 ways:
 
 ### Programming EPROM (Fuse)
 
-
 ## Programming AVRs
 
 Flash contains 2 types of data:
@@ -66,9 +65,12 @@ Bootloader:
 
 Both of these are available in the arduino package
 
-For 32KiB chip:
-2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
-512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+For 32KiB chip, avrdude setting:
+
+* 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xd9:m -U efuse:w:0xff:m
+* 512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m
+
+Use Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
 
 ### USB AVRs
 
@@ -77,10 +79,20 @@ For 32KiB chip:
 
 Bootloader:
 
-*  2KiB:  DFU (Bare chip comes with this) (provided by arduino package)
-*  ?KiB??:  LUFA CDC/DFU/HID (http://www.fourwalledcubicle.com/LUFA.php)
+*  4KiB:  Atmel DFU (Bare chip comes with this) (closed source)
+    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
+*  4KiB:  Leonardo DFU (Catarina?)
+    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
+*  4KiB?:  LUFA HID (http://www.fourwalledcubicle.com/LUFA.php)
+    * Uploader: hid_bootloader_cli (Teensy Modified)
+*  4KiB?:  LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
+    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
+*  ?KiB?:  LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
+    * Works with avrdude???
 *  512B:  Teensy (striped down firmware, proprietary)
+    * Uploader: Teensy CLI
 *  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
+    * Uploader: Teensy CLI (?)
 
 For 32KiB chip: (JTAG enabled)
 
@@ -92,6 +104,17 @@ For 8KiB chip:
 * 2KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xd9:m -U efuse:w:0xf4:m
 * 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xdd:m -U efuse:w:0xf4:m
 
+NOTE: V-USB means software emulated USB on non-hardware-USB capability chip. https://deskthority.net/workshop-f7/bootloaders-t7608.html
+
+#### LUFA resources
+
+* WEB: http://fourwalledcubicle.com/LUFA.php
+    * GIT: https://github.com/abcminiuser/lufa
+* Tutorial: http://fourwalledcubicle.com/AVRArticles.php
+    * GIT: https://github.com/abcminiuser/avr-tutorials
+
+hid_bootloader_cli in LUFA is modified Teensy CLI.  This should be good drop in replacement (except for ARM based teensy 3 support etc.)
+
 ### Uploader on the host PC
 
 Flash needs to be updated by uploader program on the host PC via serial/USB.
@@ -102,22 +125,11 @@ Flash needs to be updated by uploader program on the host PC via serial/USB.
         * https://www.pjrc.com/teensy/loader_cli.html
         * https://github.com/PaulStoffregen/teensy_loader_cli
 
-## Dev env.
+## Arduino basics
 
-Standard Debian packages:
+You need to install arduino from the Debian repository or from upstream, source using "ant dist" as described in https://www.arduino.cc/en/Guide/Linux .
 
-*   avr-libc
-*   binutils-avr
-*   gcc-avr
-*   gdb-avr
-*   avrdude
-
-Upstream (non-free contaminated but Debian arduino is lagging):
-
-*   arduino
-*   teensy related
-
-## Arduino sketch basics
+Debian packaging is still in very old version.  This is because there are non-free problem etc.
 
 ### Sketch file extension
 
@@ -151,11 +163,9 @@ void loop () {
 
 *** Following needs to be checked for 1.5-1.8 ***
 
-This is missing `main` function as a normal C/C++ program.  For this,
-/usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cc is appended.
+This is missing `main` function as a normal C/C++ program.  For this, `/usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cc` is appended.
 
-Also the arduino specific libraries needs to be included to compile.
-/usr/share/arduino/hardware/arduino/avr/cores/arduino/Arduino.h is included.
+Also the arduino specific libraries needs to be included to compile. Here, `/usr/share/arduino/hardware/arduino/avr/cores/arduino/Arduino.h` is included.
 
 So actual program becomes more like (there are more details) and can be compiled as executable:
 
@@ -180,7 +190,7 @@ int main(void)
     setup();
     for (;;)
         loop();
-        if (serialEventRun) serialEventRun();
+#       if (serialEventRun) serialEventRun();
     return 0;
 }
 
@@ -205,5 +215,27 @@ all: blink.hex blink.bin
 ```
 
 Please note use of `-R` = `--remove-section` options.
+
+In reality, the sketch is written in C++ using C API (`extern "C"`) and mostly classic C style coding. The most visible C++ feature is its use of String class.
+
+`WString.h` is the base for its C++ style text handling.
+
+## AVR programming basics
+
+Although Arduino sketch examples are handy for starting a new project, it is a bit too convoluted.
+
+You can build AVR binary without Arduino infrastructure.
+
+You can create the development platform with standard Debian packages:
+
+*   avr-libc
+*   binutils-avr
+*   gcc-avr
+*   gdb-avr
+*   avrdude
+
+The special cross compiling tool chain uses libraries found in `/usr/lib/avr/include`.  Some hardware specific libraries are available in `avr/*` there.
+
+The bootloader upload tools may be needed to get the firmware installed:  dfu-programmer or teensy_installer_cli
 
 
