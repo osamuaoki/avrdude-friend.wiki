@@ -88,7 +88,7 @@ Bootloader:
 *  4KiB?:  LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
     * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
 *  ?KiB?:  LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
-    * Works with avrdude???
+    * Works with avrdude??? (USB communications device class)
 *  512B:  Teensy (striped down firmware, proprietary)
     * Uploader: Teensy CLI
 *  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
@@ -115,6 +115,8 @@ NOTE: V-USB means software emulated USB on non-hardware-USB capability chip. htt
 
 hid_bootloader_cli in LUFA is modified Teensy CLI.  This should be good drop in replacement (except for ARM based teensy 3 support etc.)
 
+"Let’s shorten the bootloader time of the Leonardo/Micro/Esplora": http://www.leonardomiliani.com/en/2013/accorciamo-i-tempi-del-bootloader-della-leonardomicroesplora/
+
 ### Uploader on the host PC
 
 Flash needs to be updated by uploader program on the host PC via serial/USB.
@@ -124,6 +126,8 @@ Flash needs to be updated by uploader program on the host PC via serial/USB.
     * Need libusb-dev to compile
         * https://www.pjrc.com/teensy/loader_cli.html
         * https://github.com/PaulStoffregen/teensy_loader_cli
+
+See [Teensy] for pin connection of teensy.
 
 ## Arduino basics
 

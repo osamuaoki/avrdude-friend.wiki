@@ -1,0 +1,108 @@
+# Teensy
+
+
+TOP VIEW with ATmega32U4 pin name assignment on the Teensy
+
+```
+                                      MINI
+ARDUINO                               USB                                                   (right)
+24(INTE)                    	+---+-----+---+                             ARDUINO         ERGODOX
+    	Interior            GND |*  |     |  *|Vcc              Interior      +5V
+0   	PE6         SS      PB0 |*  |     |  *|PF0  ADC0        AREF        21 A0           R5
+1   	AIN0        SCLK    PB1 |*  |     |  *|PF1  ADC1          |         20 A1           R4
+2   	INT6        MOSI    PB2 |*  +-----+  *|PF4  ADC4          |         19 A2           R3
+3   	  +->       MISO    PB3 |*  *     *  *|PF5  ADC5        <-+         18 A3           R2
+4   	RTS OC1C    OC0A    PB7 |*           *|PF6  ADC6                    17 A4           R1
+5   	SCL OC0B    INT0    PD0 |*           *|PF7  ADC7                    16 A5           R0
+6   	SDA         INT1    PD1 |*           *|PB6  ADC13   OC1B    OC4B    15 A6  (PWM)    LED2
+7   	RXD1        INT2    PD2 |*           *|PB5  ADC12   OC1A    ~OC4B   14 A7  (PWM)    LED1
+8   	TXD1        INT3    PD3 |*           *|PB4  ADC11                   13 A8           (VCC)
+9   	~OC4A       OC3A    PC6 |*           *|PD7  ADC10   T0      OC4D    12 A9  (PWM)    (OPEN)
+10  	OC4A        ICP3    PC7 |* * * * * * *|PD6  ADC9    T1      ~OC4D   11 A10 (LED)    (GND)
+    	                        +-------------+
+    	                           ^ ^ ^ ^ ^
+    	CTS         XCK1    PD5 ---+ | | | +---PD4  ADC8    ICP1                            (OPEN)
+    	VCC -------------------------+ | |
+    	GND ---------------------------+ |
+    	RST -----------------------------+
+```
+
+Connecting from ISP(6 pin)
+
+```
+      ISP         Teensy 2.0
+ Connector        counter clockwise (top view)
+                  1 is left of mini-USB 12+5+12 (2 inter)
+MISO    1         5   MISO      PB3
+VCC     2         29  VCC       VCC
+SCK     3         3   SCK       PB1
+MOSI    4         4   MOSI      PB2
+RESET   5         16　RESET     RST
+GND     6         1   GND       GND
+
+
+        ISP TOP VIEW
+(RED lined flat cable aligns with 1-2)
+          +---+
+   MISO   |1 2| VCC
+   SCK   [ 3 4| MOSI
+   RESET  |5 6| GND
+          +---+
+```
+
+If TTL232R is used as ISP with bit bang mode.
+http://goofing-with-computer.blogspot.jp/2014/09/ft-232r.html
+
+```
+TTL-232R ISP    ICPS            Teensy 2.0 
+GND 1 Black  -> GND   (6 pin)   1   GND       GND
+CTS 2 Brown  -> MOSI  (4 pin)   4   MOSI      PB2
+VCC 3 Red    -> VCC   (2 pin)   29  VCC       VCC
+TXD 4 Orange -> RESET (5 pin)   16　RESET     RST
+RXD 5 Yellow -> SCK   (3 pin)   3   SCK       PB1
+RTS 6 Green  -> MISO  (1 pin)   5   MISO      PB3
+```
+
+Here SPI (serial periphearal interface) is used:
+
+*   MOSI        =   Master Out  /   Slave In
+*   MISO        =   Master In   /   Slave Out
+*   SCK/SCLK    =  serial clock
+
+
+## I2C IO expander
+
+MCP23018 usage  for ERGODOX (left side):
+
+```
+           ERGODOX
+0   PB0<-->C-7
+1   PB1<-->C-8
+2   PB2<-->C-9
+3   PB3<-->C-A
+4   PB7<-->PWM<-->LED3
+5   PD0<-->SCL(pull-up 2k2ogm)<-->MCP23018 SCL
+6   PD1<-->SDA(pull-up 2k2ogm)<-->MCP23018 SDA
+7   PD2<-->C-B
+8   PD3<-->C-C
+9   PC6<-->C-D
+
+MCP23018 4 wire conn.
+R0-R5,C-0 - C-6
+
+```
+MCP23017 is chaper alternative.  I2C speed is limitted by ATmega32u4.
+
+
+# Reference
+
+ATmega32u4
+* http://www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf
+* https://www.arduino.cc/en/Hacking/PinMapping32u4
+
+ARDUINO MICRO
+* https://www.arduino.cc/en/Main/ArduinoBoardMicro
+* https://www.arduino.cc/en/uploads/Main/ArduinoMicro_Pinout3.png
+
+Teensy
+* https://www.pjrc.com/teensy/pinout.html
