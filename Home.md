@@ -73,6 +73,44 @@ For 32KiB chip, avrdude setting:
 
 * 4KiB firmware: -U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m (UNO)
 
+```
+$ sudo avrdude -p  ATmega328P -c ttl232r -n -F  -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h -U lock:r:-:r
+
+avrdude: AVR device initialized and ready to accept instructions
+
+Reading | ################################################## | 100% 0.01s
+
+avrdude: Device signature = 0x1e950f (probably m328p)
+avrdude: reading lfuse memory:
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: writing output file "<stdout>"
+0xff
+avrdude: reading hfuse memory:
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: writing output file "<stdout>"
+0xde
+avrdude: reading efuse memory:
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: writing output file "<stdout>"
+0xfd
+avrdude: reading lock memory:
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: writing output file "<stdout>"
+
+avrdude: safemode: Fuses OK (E:FD, H:DE, L:FF)
+
+avrdude done.  Thank you.
+``
+
+
 * 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdb:m -U efuse:w:0xff:m ?
 * 1KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m ?
 * 512B firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdf:m -U efuse:w:0xff:m
