@@ -63,6 +63,14 @@ RXD 5 Yellow -> SCK   (3 pin)   3   SCK       PB1
 RTS 6 Green  -> MISO  (1 pin)   5   MISO      PB3
 ```
 
+## ISP
+
+Confusing but the same thing on Ardino:
+
+* In-system programming (ISP) -- generic
+* In-Circuit Serial Programming (ICSP) -- arduino header
+* Serial periphearal interface (SPI) -- interface used
+
 Here SPI (serial periphearal interface) is used:
 
 *   MOSI        =   Master Out  /   Slave In
