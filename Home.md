@@ -127,7 +127,7 @@ Flash needs to be updated by uploader program on the host PC via serial/USB.
         * https://www.pjrc.com/teensy/loader_cli.html
         * https://github.com/PaulStoffregen/teensy_loader_cli
 
-See [Teensy] for pin connection of teensy.
+See [Teensy](wiki/Teensy) for pin connection of teensy.
 
 ## Arduino basics
 
