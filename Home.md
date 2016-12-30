@@ -69,10 +69,9 @@ Bootloader:
 
 Both of these are available in the arduino package
 
-For 32KiB chip, avrdude setting:
+For Arduino Uno with 32KiB:
 
 * 4KiB firmware: -U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m (UNO)
-
 ```
 $ sudo avrdude -p  ATmega328P -c ttl232r -n -F  -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h -U lock:r:-:r
 
@@ -108,8 +107,23 @@ avrdude: writing output file "<stdout>"
 avrdude: safemode: Fuses OK (E:FD, H:DE, L:FF)
 
 avrdude done.  Thank you.
-``
+```
 
+This means (1==unchecked!)
+
+*  Ext. Crystal Osc. 8MHz; startup 16K CK/14 + 65 ms [CKSEL=1111, SUT=11]
+*  Clock output on PORTB0; [CKOUT=1] (unchecked)
+*  Divide clock by 8 internally; [CKDIV8=1] (unchecked)
+*  Boot Reset vector Enabled (default address=$0000); [BOOTRST=0] (checked)
+*  Bootflash section size=256 words, Boot start address $3f99 BOOTSZ=11
+*  Preserve EEPROM memory through the Chip Erase cycle; [EESAVE=1] (unchecked)
+*  Watch-dog Timer always on; [WDTON=1] (unchecked)
+*  Serial program downloading (SPI) enabled; [SPIEN=0] (checked)
+*  Debug Wire enable; [DWEN=1] (unchecked)
+*  Reset Disabled (Enable PC6 as i/o pin); [RSTDISBL=1] (unchecked=enabled)
+*  Brown out detection level at VCC=2.7V [BODLEVEL=101] (mark BODLEVEL1 only)
+
+Here you see Optiboot in action!
 
 * 2KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdb:m -U efuse:w:0xff:m ?
 * 1KiB firmware: -U lfuse:w:0x62:m -U hfuse:w:0xdd:m -U efuse:w:0xff:m ?
@@ -138,6 +152,14 @@ Bootloader:
     * Uploader: Teensy CLI
 *  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
     * Uploader: Teensy CLI (?)
+
+Teensy default:
+
+* MSB 11011111 DF 512 bytes, $3F00, CLK/8, SUT1, using HWB
+* LSB 01011111 5F External clk, 8-16MHz 
+* EXT 11110100 F4 2.4V BOD, HWBE
+
+Defaults:
 
 For 32KiB chip: (JTAG enabled)
 
