@@ -42,32 +42,38 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 
 Programs are stored in the FLASH.
 
-### Bootloader programmer (host side):
+### Bootloader:
 
-*  4KiB:  Atmel DFU (Bare chip comes with this) (closed source)
-    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
-*  4KiB:  Leonardo DFU (Catarina?)
-    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
-*  4KiB?:  LUFA HID (http://www.fourwalledcubicle.com/LUFA.php)
-    * Uploader: hid_bootloader_cli (LUFA)
-    * Uploader: teensy_loader_cli modified https://github.com/osamuaoki/teensy_loader_cli
-*  4KiB?:  LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
-    * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
-*  4KiB?:  LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
-    * Works with `avrdude -c AVR109`(USB communications device class)
-*  512B:  Teensy (striped down firmware, proprietary)
-    * Uploader: teensy_loader_cli https://github.com/PaulStoffregen/teensy_loader_cli
-    * Uploader: teensy_loader_cli modified https://github.com/osamuaoki/teensy_loader_cli
-    * Uploader: hid_bootloader_cli (LUFA)
-*  512B:  nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
-    * Uploader: teensy_loader_cli https://github.com/PaulStoffregen/teensy_loader_cli
-    * Uploader: teensy_loader_cli modified https://github.com/osamuaoki/teensy_loader_cli
-    * Uploader: hid_bootloader_cli (LUFA)
-
-<!> Bootloader for teensy is proprietary
-
-
-### Bootloader (on ATmega32u4):
+* DFU Class USB AVR Bootloader (Device Firmware Update)
+    * USBIF DFU Class Standard
+    * Host Controller Application: `FLIP` (Windows), `dfu-programmer` (Linux)
+    * Standard Arduino like
+    * AVR code:
+        * 4KiB: Atmel DFU (Bare chip comes with this) (closed source)
+		* 4KiB?: LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
+        * 4KiB: Leonardo DFU (Arduino+LUFA)
+* HID Class USB AVR Bootloader (Human Interface Device)
+    * USBIF HID Class Standard 
+    * Teensy Programming Protocol Specification
+    * Host Controller Application:
+        * `hid_bootloader_cli` (LUFA)
+        * `teensy_loader_cli` modified https://github.com/osamuaoki/teensy_loader_cli
+        * `teensy_loader_cli` https://github.com/PaulStoffregen/teensy_loader_cli (Only for Teensy)
+    * AVR code:
+		* 4KiB?: LUFA HID (http://www.fourwalledcubicle.com/LUFA.php)
+		* 512B: Teensy (striped down firmware, proprietary)
+		* 512B: nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
+* CDC Class USB AVR Bootloader (Communications Device Class)
+    * AVR109 protocol via virtual serial port
+    * Host Controller Application:
+		* `avrdude -c AVR109`
+    * AVR code:
+		* 4KiB?: LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
+		* 4KiB?: Caterina ??
+            * https://github.com/arduino/Arduino/tree/master/hardware/arduino/avr/bootloaders/caterina
+            * https://github.com/adafruit/Caterina-Bootloader
+* Mass Storage Class USB AVR Bootloader
+* Printer Class USB AVR Bootloader
 
 See [LUFA](lufa).
 
