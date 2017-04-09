@@ -10,6 +10,7 @@ Some related topics are in separate pages:
 
 * [basics for Arduino](Arduino).
 * [basics for serial based AVR ATmega328](ATmega328).
+* [basics for AVR GCC](avr-gcc).
 * [pinout of ATmega32u4 boards](Teensy).
 
 ## Chips and board:

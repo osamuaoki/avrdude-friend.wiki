@@ -18,25 +18,6 @@ its sketch file name.  Now, the newer (post 1.0) arduino package uses
 The schism of code base between [arduino.cc](https://www.arduino.cc) and
 [arduino.org](http://www.arduino.org) has been resolved from 1.8.*.
 
-## AVR programming basics
-
-Although Arduino sketch examples are handy for starting a new project, it is a bit too convoluted.
-
-You can build AVR binary without Arduino infrastructure.
-
-You can create the development platform with standard Debian packages:
-
-*   avr-libc
-*   binutils-avr
-*   gcc-avr
-*   gdb-avr
-*   avrdude
-
-The special cross compiling tool chain uses libraries found in `/usr/lib/avr/include`.  Some hardware specific libraries are available in `avr/*` there.
-
-The bootloader upload tools may be needed to get the firmware installed:
-dfu-programmer.
-
 ## Sketch
 
 ### Sketch file extension
