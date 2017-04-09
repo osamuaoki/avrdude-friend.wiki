@@ -6,7 +6,7 @@ vim: tw=74 ai ts=4 sts=4 expandtab:
 
 Here are memos on AVRs with focus on newer hardware USB chips.
 
-See [basics for serial based AVRs and Arduino](Arduino.md), too.
+See [basics for serial based AVRs and Arduino](Arduino), too.
 
 ## Chips and board:
 
