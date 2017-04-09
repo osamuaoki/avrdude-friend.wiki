@@ -1,115 +1,45 @@
-# AVR resources for Serial AVR
+# Arduino development resources
 
-<!---
-vim: tw=74 ai ts=4 sts=4 expandtab:
--->
+<!--- vim: tw=74 ai ts=4 sts=4 expandtab: -->
 
-Here are memos on AVRs with focus on old serial chips.
+## Historical context
 
-## Chips and board:
+The Debian package for the arduino package has been in the relatively old
+version (1.05).  The DFSG compliance of the support libraries for some ARM
+based systems seems to be one of the root cause for this problem.
 
-* ATmega164p                    Flash 16KiB
-* ATmega328p                    Flash 32KiB
-    * Arduino UNO
-    * Arduino UNO clones
+The patch for the teensy support is based on the newer upstream releases
+(1.0.6, 1.8.0, 1.8.1) of the arduino package.
 
-## Programming approaches
+Very old (pre 1.0) version of the arduino package used to use `*.pde` for
+its sketch file name.  Now, the newer (post 1.0) arduino package uses
+`*.ino` for its sketch file name.
 
-Hardware USB enabled AVR chips can be programmed in 3 ways:
+The schism of code base between [arduino.cc](https://www.arduino.cc) and
+[arduino.org](http://www.arduino.org) has been resolved from 1.8.*.
 
-* SPI (Serial Peripheral Interface) connection to ISP (In System Programmer)
-    * Host program: avrdude
-    * hardware (ISP):
-        * FT232 based ISP (My toy) http://goofing-with-computer.blogspot.jp/2014/09/ft-232r.html (-c ttl232r)
-        * Arduino based ISP (The best known method) https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
-        * AVRISP mkII (-c avrisp2)
-* Serial connections -- Requires bootloader code on chip
-    * native ATmega328p boot loader, host: dfu-programmer or flip(win)
-    * optiboot boot loader, host: dfu-programmer or flip(win)
-* High voltage programming -- last resort for bricked EEPROM chips
-    * Host program: avrdude http://www.atmel.com/webdoc/stk500/stk500.highVoltageProgramming.html
-    * Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
+## AVR programming basics
 
-## Programming EEPROM (Fuse)
+Although Arduino sketch examples are handy for starting a new project, it is a bit too convoluted.
 
-Fuse calculator:
+You can build AVR binary without Arduino infrastructure.
 
-* http://www.engbedded.com/fusecalc/
+You can create the development platform with standard Debian packages:
 
-## Bootloader:
+*   avr-libc
+*   binutils-avr
+*   gcc-avr
+*   gdb-avr
+*   avrdude
 
-*  4KiB:  Atmel stk500 bootloader
-*  4KiB:  Old Arduino  bootloader
-*  512B:  optiBoot
+The special cross compiling tool chain uses libraries found in `/usr/lib/avr/include`.  Some hardware specific libraries are available in `avr/*` there.
 
-For Arduino Uno with 32KiB (optiboot):
+The bootloader upload tools may be needed to get the firmware installed:
+dfu-programmer.
 
-* 4KiB firmware: -U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m (UNO)
-```
-$ sudo avrdude -p  ATmega328P -c ttl232r -n -F  -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h -U lock:r:-:r
-
-avrdude: AVR device initialized and ready to accept instructions
-
-Reading | ################################################## | 100% 0.01s
-
-avrdude: Device signature = 0x1e950f (probably m328p)
-avrdude: reading lfuse memory:
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: writing output file "<stdout>"
-0xff
-avrdude: reading hfuse memory:
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: writing output file "<stdout>"
-0xde
-avrdude: reading efuse memory:
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: writing output file "<stdout>"
-0xfd
-avrdude: reading lock memory:
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: writing output file "<stdout>"
-
-avrdude: safemode: Fuses OK (E:FD, H:DE, L:FF)
-
-avrdude done.  Thank you.
-```
-
-This means (1==unchecked!)
-
-*  Ext. Crystal Osc. 8MHz; startup 16K CK/14 + 65 ms [CKSEL=1111, SUT=11]
-*  Clock output on PORTB0; [CKOUT=1] (unchecked)
-*  Divide clock by 8 internally; [CKDIV8=1] (unchecked)
-*  Boot Reset vector Enabled (default address=$0000); [BOOTRST=0] (checked)
-*  Bootflash section size=256 words, Boot start address $3f99 BOOTSZ=11
-*  Preserve EEPROM memory through the Chip Erase cycle; [EESAVE=1] (unchecked)
-*  Watch-dog Timer always on; [WDTON=1] (unchecked)
-*  Serial program downloading (SPI) enabled; [SPIEN=0] (checked)
-*  Debug Wire enable; [DWEN=1] (unchecked)
-*  Reset Disabled (Enable PC6 as i/o pin); [RSTDISBL=1] (unchecked=enabled)
-*  Brown out detection level at VCC=2.7V [BODLEVEL=101] (mark BODLEVEL1 only)
-
-Here you see Optiboot in action!
-
-Use Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
-
-
-
-## Arduino basics
-
-You need to install arduino from the Debian repository or from upstream, source using "ant dist" as described in https://www.arduino.cc/en/Guide/Linux .
-
-Debian packaging is still in very old version.  This is because there are non-free problem etc.
+## Sketch
 
 ### Sketch file extension
-
 * .pde   --- old extension (00 series)
 * .ino   --- new extension (1.0- series)
 
@@ -140,9 +70,37 @@ void loop () {
 }
 ```
 
-*** Following needs to be checked for 1.5-1.8 ***
+Sketch is the program source code written in the [arduino
+language](https://www.arduino.cc/en/Reference/StringObject) for the arduino system:
 
-This is missing `main` function as a normal C/C++ program.  For this, `/usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cc` is appended.
+* Sketch is a C++ code snippet disguised as a C code, and
+* Sketch is linked to the libraries written as `extern C` except for the String class.
+* Sketch must provide `setup()` and `loop()` functions.
+
+The arduino IDE system compiles the user provided sketch while it provides
+the `main()` function in the `main.cpp` file behind the user.  The
+`main.cpp` file is essentially: 
+
+```
+include <Arduino.h>
+int main(void)
+{
+        init();
+        setup();
+
+        for (;;) {
+                loop();
+        }
+        return 0;
+}
+```
+(Here, the optional serial event handling and the hardware USB
+initialization are skipped)
+
+The `main.cpp` is found at:
+
+* `Arduino/hardware/arduino/avr/cores/arduino/main.cpp` (git, version: 1.8.*)
+* `/usr/share/arduino/hardware/arduino/cores/arduino/main.cpp` (system, version 1.0.5)
 
 Also the arduino specific libraries needs to be included to compile. Here, `/usr/share/arduino/hardware/arduino/avr/cores/arduino/Arduino.h` is included.
 
@@ -199,23 +157,11 @@ In reality, the sketch is written in C++ using C API (`extern "C"`) and mostly c
 
 `WString.h` is the base for its C++ style text handling.
 
-## AVR programming basics
+## Examples
 
-Although Arduino sketch examples are handy for starting a new project, it is a bit too convoluted.
+The examples are found in:
 
-You can build AVR binary without Arduino infrastructure.
-
-You can create the development platform with standard Debian packages:
-
-*   avr-libc
-*   binutils-avr
-*   gcc-avr
-*   gdb-avr
-*   avrdude
-
-The special cross compiling tool chain uses libraries found in `/usr/lib/avr/include`.  Some hardware specific libraries are available in `avr/*` there.
-
-The bootloader upload tools may be needed to get the firmware installed:
-dfu-programmer.
+* `Arduino/build/shared/examples` (git)
+* `/usr/share/doc/arduino-core/examples` (system)
 
 

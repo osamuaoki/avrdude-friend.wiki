@@ -8,7 +8,8 @@ Here are memos on AVRs with focus on newer hardware USB chips.
 
 Some related topics are in separate pages:
 
-* [basics for serial based AVRs and Arduino](Arduino).
+* [basics for Arduino](Arduino).
+* [basics for serial based AVR ATmega328](ATmega328).
 * [pinout of ATmega32u4 boards](Teensy).
 
 ## Chips and board:
