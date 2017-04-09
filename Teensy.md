@@ -1,5 +1,27 @@
 # Teensy
 
+Teensy 2.0 and 2.0++ are 8 bit AVR based USB development boards suitable
+for building the HID devices as out-of-box.
+
+Normal arduino type development boards are suitable for building the serial
+devices as out-of-box.
+
+Both of these can be reflushed with any firmware to be used anyway you want.
+
+```
+Specification   Teensy 2.0  Teensy++ 2.0 Pro micro
+Processor       ATMEGA32U4  AT90USB1286  ATMEGA32U4
+                8 bit AVR   8 bit AVR
+                16 MHz      16 MHz
+Flash Memory    32256       130048
+RAM Memory      2560        8192
+EEPROM          1024        4096
+I/O             25, 5 Volt  46, 5 Volt
+Analog In       12          8
+PWM             7           9
+UART,I2C,SPI    1,1,1       1,1,1
+Firmware        HID         HID          Serial
+```
 
 TOP VIEW with ATmega32U4 pin name assignment on the Teensy
 
@@ -113,9 +135,12 @@ ARDUINO MICRO
 * https://www.arduino.cc/en/uploads/Main/ArduinoMicro_Pinout3.png
 
 PRO MICRO
+* https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/ProMicro16MHzv1.pdf
 * https://www.sparkfun.com/products/12640 (5.0V)
 * https://www.sparkfun.com/products/12587 (3.3V)
 * https://github.com/sparkfun/Pro_Micro
 
 Teensy
 * https://www.pjrc.com/teensy/pinout.html
+
+

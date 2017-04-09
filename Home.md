@@ -11,7 +11,7 @@ Some related topics are in separate pages:
 * [basics for Arduino](Arduino).
 * [basics for serial based AVR ATmega328](ATmega328).
 * [basics for AVR GCC](avr-gcc).
-* [pinout of ATmega32u4 boards](Teensy).
+* [pinout of Teensy and list of ATmega32u4 boards](Teensy).
 
 ## Chips and board:
 
@@ -42,7 +42,7 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 
 Programs are stored in the FLASH.
 
-### Bootloader:
+### Bootloader programmer (host side):
 
 *  4KiB:  Atmel DFU (Bare chip comes with this) (closed source)
     * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
@@ -54,7 +54,7 @@ Programs are stored in the FLASH.
 *  4KiB?:  LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
     * Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
 *  4KiB?:  LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
-    * Works with avrdude (USB communications device class)
+    * Works with `avrdude -c AVR109`(USB communications device class)
 *  512B:  Teensy (striped down firmware, proprietary)
     * Uploader: teensy_loader_cli https://github.com/PaulStoffregen/teensy_loader_cli
     * Uploader: teensy_loader_cli modified https://github.com/osamuaoki/teensy_loader_cli
@@ -65,6 +65,11 @@ Programs are stored in the FLASH.
     * Uploader: hid_bootloader_cli (LUFA)
 
 <!> Bootloader for teensy is proprietary
+
+
+### Bootloader (on ATmega32u4):
+
+See [LUFA](lufa).
 
 ## EEPROM (Fuse)
 
