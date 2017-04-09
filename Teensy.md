@@ -112,5 +112,10 @@ ARDUINO MICRO
 * https://www.arduino.cc/en/Main/ArduinoBoardMicro
 * https://www.arduino.cc/en/uploads/Main/ArduinoMicro_Pinout3.png
 
+PRO MICRO
+* https://www.sparkfun.com/products/12640 (5.0V)
+* https://www.sparkfun.com/products/12587 (3.3V)
+* https://github.com/sparkfun/Pro_Micro
+
 Teensy
 * https://www.pjrc.com/teensy/pinout.html
