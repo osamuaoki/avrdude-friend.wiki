@@ -31,7 +31,7 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
         * Arduino based ISP (The best known method) https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
         * AVRISP mkII (-c avrisp2)
 * USB connections -- Requires bootloader code on chip
-    * CDC (AVR910) Leonardo /pro micro botloader, host: avrdude
+    * CDC (AVR910) Leonardo /pro micro bootloader, host: avrdude
     * DFU (AVR282) native ATmega32u4 boot loader, host: dfu-programmer or flip(win)
     * HID Teensy 2.0 bootloader/nanoBoot, host: teensy_loader_cli or hid_bootloader_cli
 * High voltage programming -- last resort for bricked EEPROM chips
