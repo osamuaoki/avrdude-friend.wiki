@@ -216,7 +216,6 @@ You can create the development platform with standard Debian packages:
 The special cross compiling tool chain uses libraries found in `/usr/lib/avr/include`.  Some hardware specific libraries are available in `avr/*` there.
 
 The bootloader upload tools may be needed to get the firmware installed:
-dfu-programmer or teensy_installer_cli (Some of these may need to be
-compiled)
+dfu-programmer.
 
 
