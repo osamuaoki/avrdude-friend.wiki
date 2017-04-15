@@ -29,7 +29,7 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 * SPI (Serial Peripheral Interface) connection to ISP (In System Programmer)
     * Host program: avrdude
     * hardware (ISP):
-        * FT232 based ISP (My toy) http://goofing-with-computer.blogspot.jp/2014/09/ft-232r.html (-c ttl232r)
+        * FT232 based ISP (My toy) https://github.com/osamuaoki/avrdude-friend (-c ttl232r)
         * Arduino based ISP (The best known method) https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
         * AVRISP mkII (-c avrisp2)
 * USB connections -- Requires bootloader code on chip
