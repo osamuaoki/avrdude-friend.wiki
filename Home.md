@@ -64,7 +64,7 @@ Programs are stored in the FLASH.
 		* 512B: Teensy (striped down firmware, proprietary)
 		* 512B: nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
 * CDC Class USB AVR Bootloader (Communications Device Class)
-    * AVR109 protocol via virtual serial port
+    * AVR109 protocol via virtual serial port (USB)
     * Host Controller Application:
 		* `avrdude -c AVR109`
     * AVR code:
@@ -79,63 +79,7 @@ See [LUFA](lufa).
 
 ## EEPROM (Fuse)
 
-Fuse calculator:
-
-* http://www.engbedded.com/fusecalc/
-
-### FUSE Teensy board: (JTAG disabled)
-
-* lfuse: 5F LSB 01011111 External clk, 8-16MHz 
-* mfuse: DF MSB 11011111 512 bytes, $3F00, CLK/8, SUT1, using HWB
-* efuse: F4 EXT 11110100 2.4V BOD, HWBE
-
-### FUSE Teensy compatible board: (JTAG disabled)
-
-* lfuse: 5F LSB 01011111 External clk, 8-16MHz 
-* mfuse: D9 MSB 11011001 4096 bytes, $3800, CLK/8, SUT1, using HWB
-* efuse: F5 EXT 11110101 2.2V BOD, HWBE
-
-Boot loader did not show VID/PID after reset??? (Missing HID programing
-interface)
-
-### FUSE Default atmega32u4:
-
-For 32KiB chip: (JTAG enabled)
-
-* 4KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x99:m -U efuse:w:0xf3:m
-* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0x9f:m -U efuse:w:0xf3:m
-
-For 8KiB chip:
-
-* 4KiB firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xd9:m -U efuse:w:0xf4:m
-* 512B firmware: -U lfuse:w:0x5e:m -U hfuse:w:0xdf:m -U efuse:w:0xf4:m
-
-NOTE: V-USB means software emulated USB on non-hardware-USB capability chip. https://deskthority.net/workshop-f7/bootloaders-t7608.html
-
-### Memory size
-
-The bootloader is located at the bottom of flash memory space.
-
-Key numbers
-```
-512B             200H
-1024B            400H
-2048B            800H
-16KiB - 512B    3C00H
-16KiB -1024B    3A00H
-16KiB -2048B    3800H
-16KiB           4000H
-32KiB - 512B    7C00H
-32KiB -1024B    7A00H
-32KiB -2048B    7800H
-32KiB           8000H
-64KiB          10000H
-128KiB         20000H
-```
-
-1 word = 2 byte
-
-<!> Size needs to be verified with bin file.
+See [AVR fuses](fuse.md)
 
 ### LUFA related resources
 
