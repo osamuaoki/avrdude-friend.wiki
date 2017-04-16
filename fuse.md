@@ -10,7 +10,8 @@ Here are memos on AVR fuse settings.
 
 Fuse calculator:
 
-* http://www.engbedded.com/fusecalc/
+* http://www.engbedded.com/fusecalc/ (no lock)
+* http://eleccelerator.com/fusecalc/fusecalc.php (with lock)
 
 
 * " " = 1b (default, un-activated)
@@ -20,7 +21,7 @@ TYPE        |C m328p|A 2000 |A Uno  |C m32u4|A Lenld|A Micro|TEENSY |TSY CP |LUF
 ------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 MCU         |m328P  |m328P  |m328P  |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |
 ------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-HEX         | 62    | FF    | FF    | 5E    | FF    | FF    | 5F    | 5F    | 5F    | 5F    |
+LFUSE HEX   | 62    | FF    | FF    | 5E    | FF    | FF    | 5F    | 5F    | 5F    | 5F    |
 L7: CKDIV8  | X     |       |       | X     |       |       | X     | X     | X     | X     |
 L6: CKOUT   |       |       |       |       |       |       |       |       |       |       |
 L5: SUT1    |       |       |       | X     |       |       | X     | X     | X     | X     |
@@ -31,7 +32,7 @@ L1: CKSEL1  |       |       |       |       |       |       |       |       |   
 L0: CKSEL0  | X     |       |       | X     |       |       |       |       |       |       |
 CK          | Int/8M|Xtl/16M|Xtl/16M| Ext/8M|Xtl/16M|Xtl/16M|Xtl/16M|Xtl/16M|Xtl/16M|Xtl/16M|
 ------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-HEX         | D9    | DA    | DE    | 99    | D8    | D8    | DF    | D9    | D9    | D9    |
+HFUSE HEX   | D9    | DA    | DE    | 99    | D8    | D8    | DF    | D9    | D9    | D9    |
 H7: RSTDISBL|       |       |       | -     | -     | -     | -     | -     | -     | -     |
 H7: OCDEN   | -     | -     | -     |       |       |       |       |       |       |       |
 H6: DWEN    |       |       |       | -     | -     | -     | -     | -     | -     | -     |
@@ -45,21 +46,44 @@ BOOT SIZE   |4K     |2K     |512    |4K     |4K     |4K     |512    |4K     |4K 
 BOOT ADDR   |   3800|   3C00|   3F00|   3800|   3800|   3800|   3F00|   3800|   3800|   3F00|
 H0: BOOTRST |       | X     | X     |       | X     | X     |       |       |       |       |
 ------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-HEX         | FF    | FD    | FD    | F3    | CB    | CB    | F4    | F5    | F4    | F4    |
+EFUSE HEX   | FF    | FD    | FD    | F3    | CB    | CB    | F4    | F5    | F4    | F4    |
 E7:         |       |       |       |       |       |       |       |       |       |       |
 E6:         |       |       |       |       |       |       |       |       |       |       |
 E5:         |       |       |       |       |       |       |       |       |       |       |
 E4:         |       |       |       |       |       |       |       |       |       |       |
-E3: HWBE    | -     | -     | -     | X     |       |       | X     | X     | X     | X     |
+E3: HWBE *  | -     | -     | -     | X     |       |       | X     | X     | X     | X     |
 E2: BODLVL2 |       |       |       | X     | X     | X     |       |       |       |       |
 E1: BODLVL1 |       | X     | X     |       |       |       | X     | X     | X     | X     |
 E0: BODLVL0 |       |       |       |       |       |       | X     |       |       |       |
 BOD Volt    |N/A    | 2.7V  | 2.7V  | 2.6V  | 2.6V  | 2.6V  | 2.4V  | 2.2V  | 2.2V  | 2.2V  |
 ------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-HEX UNLOCK  |       | 3F    | 3F    |       | 3F    | 3F    |       |       |       |       |
-HEX LOCK    |       | 0F    | 0F    |       | 2F    | 2F    |       |       |       |       |
+HEX UNLOCK  |       | 3F    | 3F    |       | 3F    | 3F    |       |       | 3F    | 3F    |
+HEX LOCK    |       | 0F    | 0F    |       | 2F    | 2F    | 0F?   |       |(0F)   |(0F)   |
 HEX VID     | --    | --    | --    |       | 2341  | 2341  |       |       |       |       |
 HEX PID     | --    | --    | --    |       | 8036  | 8037  |       |       |       |       |
+
+
+LOCK MAY be listed with C0:
+
+* 0F + C0 = CF -- APPL = 1 no_SPM no_LPM / BOOT = 3 LPM SPM / MODE 1 = no_lock
+* 1F + C0 = DF -- APPL = 1 no_SPM no_LPM / BOOT = 4 LPM no_SPM / MODE 1 = no_lock 
+* 2F + C0 = EF -- APPL = 1 no_SPM no_LPM / BOOT = 4 no_LPM SPM / MODE 1 = no_lock
+* 3F + C0 = FF -- APPL = 1 no_SPM no_LPM / BOOT = 4 no_LPM no_SPM / MODE 1 = no_lock (FREE!)
+
+In the above:
+
+* C m32886p: ATmega32886P bare chip from ATMEL
+* A 2000: Atduino Duemilanove
+* A UNO: Arduino Uno
+* C m32u4: ATmega32u4 bare chip from ATMEL
+* A Lenld: Arduino Leonaldo
+* A Micro: Arduino Micro
+* TEENSY: PJRC Teensy 2.0 (Genuine)
+* TSY CP: Generic Teensy 2.0 compatible board (w/o bootloader)
+* LUFA: Generic Teensy 2.0 compatible board with LUFA HID bootloader
+* naoBoot: Generic Teensy 2.0 compatible board with nanoBoot HID bootloader
+
+Acronyms:
 
 * RSTDISBL: External reset disable
 * OCDEN:    ON CHIP DEBUG enable
@@ -67,6 +91,9 @@ HEX PID     | --    | --    | --    |       | 8036  | 8037  |       |       |   
 * JTAGEN:   JTAG Enabled
 
 m32u4  must not enable JTAGEN to use ***
+
+NEVER TURN OFF SPIN!!!
+
 
 ## Memory size
 
