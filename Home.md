@@ -22,58 +22,51 @@ Some related topics are in separate pages:
 * AT90USB1287 Flash 128KiB
     * Board: AT90USBKEY2
 
-## Programming approaches
+## Programming approaches for ATmega32u4
 
 Hardware USB enabled AVR chips can be programmed in 3 ways:
 
 * SPI (Serial Peripheral Interface) connection to ISP (In System Programmer)
-    * Host program: avrdude
-    * hardware (ISP):
+    * No bootloader on chip.  Just hardware! (MOSI/MISO/...)
+    * Host program on PC: avrdude
+    	* [AVR910](http://www.atmel.com/Images/Atmel-0943-In-System-Programming_ApplicationNote_AVR910.pdf)
+    * Programming hardware (ISP):
         * FT232 based ISP (My toy) https://github.com/osamuaoki/avrdude-friend (-c ttl232r)
-        * Arduino based ISP (The best known method) https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
+        * Arduino based ISP (old AVR-ISP-like)
+			* https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
+    		* Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
         * AVRISP mkII (-c avrisp2)
 * USB connections -- Requires bootloader code on chip
-    * CDC (AVR910) Leonardo /pro micro bootloader, host: avrdude
-    * DFU (AVR282) native ATmega32u4 boot loader, host: dfu-programmer or flip(win)
-    * HID Teensy 2.0 bootloader/nanoBoot, host: teensy_loader_cli or hid_bootloader_cli
+	* CDC Class USB AVR Bootloader (Communications Device Class)
+    	* Board: Leonardo /pro micro bootloader
+		* Host: `avrdude -c AVR109`
+    		* [AVR109](http://www.atmel.com/images/doc1644.pdf)
+		* Bootloaders:
+			* 4KiB?: LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
+			* 4KiB?: Caterina ??
+            	* https://github.com/arduino/Arduino/tree/master/hardware/arduino/avr/bootloaders/caterina
+            	* https://github.com/adafruit/Caterina-Bootloader
+    * DFU Class USB AVR Bootloader (Device Firmware Update)
+    	* Host Application: `FLIP` (Windows), `dfu-programmer` (Linux)
+        * [AVR282: USB Firmware Upgrade for AT90USB](http://www.atmel.com/images/doc7769.pdf)
+    	* Bootloaders:
+        	* 4KiB: Atmel DFU? (Bare chip comes with this) (closed source)
+			* 4KiB?: LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
+        	* 4KiB: Leonardo DFU (Arduino+LUFA)
+    * HID Class USB AVR Bootloader (Human Interface Device)
+    	* Teensy Programming Protocol Specification (pjrc)
+		* Bootloaders:
+			* 4KiB?: LUFA HID (http://www.fourwalledcubicle.com/LUFA.php)
+			* 512B: Teensy (striped down firmware, proprietary)
+			* 512B: nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
+    	* Host Controller Application:
+        	* `hid_bootloader_cli` (LUFA)
+        	* `teensy_loader_cli` modified https://github.com/osamuaoki/teensy_loader_cli
+        	* `teensy_loader_cli` https://github.com/PaulStoffregen/teensy_loader_cli (Only for Teensy)
+	* Mass Storage Class USB AVR Bootloader
+	* Printer Class USB AVR Bootloader
 * High voltage programming -- last resort for bricked EEPROM chips
     * Host program: avrdude http://www.atmel.com/webdoc/stk500/stk500.highVoltageProgramming.html
-    * Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
-
-Programs are stored in the FLASH.
-
-### Bootloader:
-
-* DFU Class USB AVR Bootloader (Device Firmware Update)
-    * USBIF DFU Class Standard
-    * Host Controller Application: `FLIP` (Windows), `dfu-programmer` (Linux)
-    * Standard Arduino like
-    * AVR code:
-        * 4KiB: Atmel DFU (Bare chip comes with this) (closed source)
-		* 4KiB?: LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
-        * 4KiB: Leonardo DFU (Arduino+LUFA)
-* HID Class USB AVR Bootloader (Human Interface Device)
-    * USBIF HID Class Standard 
-    * Teensy Programming Protocol Specification
-    * Host Controller Application:
-        * `hid_bootloader_cli` (LUFA)
-        * `teensy_loader_cli` modified https://github.com/osamuaoki/teensy_loader_cli
-        * `teensy_loader_cli` https://github.com/PaulStoffregen/teensy_loader_cli (Only for Teensy)
-    * AVR code:
-		* 4KiB?: LUFA HID (http://www.fourwalledcubicle.com/LUFA.php)
-		* 512B: Teensy (striped down firmware, proprietary)
-		* 512B: nanoBoot (teensy compatible GPL3 firmware, https://github.com/volium/nanoBoot )
-* CDC Class USB AVR Bootloader (Communications Device Class)
-    * AVR109 protocol via virtual serial port (USB)
-    * Host Controller Application:
-		* `avrdude -c AVR109`
-    * AVR code:
-		* 4KiB?: LUFA CDC (http://www.fourwalledcubicle.com/LUFA.php)
-		* 4KiB?: Caterina ??
-            * https://github.com/arduino/Arduino/tree/master/hardware/arduino/avr/bootloaders/caterina
-            * https://github.com/adafruit/Caterina-Bootloader
-* Mass Storage Class USB AVR Bootloader
-* Printer Class USB AVR Bootloader
 
 See [LUFA](lufa).
 
