@@ -38,7 +38,7 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
         * AVRISP mkII (-c avrisp2)
 * USB connections -- Requires bootloader code on chip
 	* CDC Class USB AVR Bootloader (Communications Device Class)
-    	* Board: Leonardo /pro micro bootloader
+    	* Board: Leonardo bootloader
 		* Host: `avrdude -c AVR109`
     		* [AVR109](http://www.atmel.com/images/doc1644.pdf)
 		* Bootloaders:
@@ -72,7 +72,7 @@ See [LUFA](lufa).
 
 ## EEPROM (Fuse)
 
-See [AVR fuses](fuse.md)
+See [AVR fuses](fuse)
 
 ### LUFA related resources
 
