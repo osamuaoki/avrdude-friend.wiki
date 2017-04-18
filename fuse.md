@@ -66,7 +66,7 @@ HEX PID     | --    | --    | --    |
 
 ## ATmega32u4 system
 
-TYPE        |C m32u4|A Lenld|A Micro|TEENSY |TSY CP |LUFA   |naoBoot|
+TYPE        |C m32u4|A Lenld|A Micro|TEENSY |T comp.|T LUFA |T nanoB|
 ------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 MCU         |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |m32u4  |
 ------------|-------|-------|-------|-------|-------|-------|-------|
@@ -121,16 +121,16 @@ LOCK MAY be listed with C0:
 
 In the above:
 
-* C m32886p: ATmega32886P bare chip from ATMEL
+* C m328p: ATmega328P bare chip from ATMEL
 * A 2000: Atduino Duemilanove
 * A UNO: Arduino Uno
 * C m32u4: ATmega32u4 bare chip from ATMEL
 * A Lenld: Arduino Leonaldo
 * A Micro: Arduino Micro
 * TEENSY: PJRC Teensy 2.0 (Genuine)
-* TSY CP: Generic Teensy 2.0 compatible board (w/o bootloader)
-* LUFA: Generic Teensy 2.0 compatible board with LUFA HID bootloader
-* naoBoot: Generic Teensy 2.0 compatible board with nanoBoot HID bootloader
+* T Comp.: Generic Teensy 2.0 compatible board as is (w/o bootloader)
+* T LUFA: Generic Teensy 2.0 compatible board loaded with LUFA HID bootloader
+* T nanoB: Generic Teensy 2.0 compatible board loaded with nanoBoot HID bootloader
 
 Acronyms:
 
