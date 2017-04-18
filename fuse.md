@@ -139,6 +139,10 @@ Acronyms:
 * DWEN:     Debug wire enable
 * JTAGEN:   JTAG Enabled
 
+* HWEN: Harware reset enable (works if ~HWEN pin(33 for PE2) is also L)
+    * Teensy/pro micro/micro all have their pin 33 grounded.
+* BOOTRST: Strat Bootlader upon RESET
+
 m32u4  must not enable JTAGEN to use ***
 
 NEVER TURN OFF SPIN!!!

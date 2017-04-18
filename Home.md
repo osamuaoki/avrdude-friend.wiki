@@ -49,6 +49,8 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
     * DFU Class USB AVR Bootloader (Device Firmware Update)
     	* Host Application: `FLIP` (Windows), `dfu-programmer` (Linux)
         * [AVR282: USB Firmware Upgrade for AT90USB](http://www.atmel.com/images/doc7769.pdf)
+        * [USB DFU Bootloader Datasheet](http://www.atmel.com/Images/doc7618.pdf)
+        * Arduino Uno's AVR USB chip uses this.
     	* Bootloaders:
         	* 4KiB: Atmel DFU? (Bare chip comes with this) (closed source)
 			* 4KiB?: LUFA DFU (http://www.fourwalledcubicle.com/LUFA.php)
