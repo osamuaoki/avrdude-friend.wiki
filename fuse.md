@@ -142,11 +142,23 @@ Acronyms:
 * HWEN: Harware reset enable (works if ~HWEN pin(33 for PE2) is also L)
     * Teensy/pro micro/micro all have their pin 33 grounded.
 * BOOTRST: Strat Bootlader upon RESET
+* SUT(1..0) CKSEL(3..0): Clock
+    * m324p
+        * 10 0010   6CLK + 65ms for int. RC
+        * 11 1111  16CLK + 65ms for ext. Xtal 8MHz-
+        * 01 1111  16CLK +  0ms for ext. Xtal 8MHz-
+    * m32u4
+        * 01 1110 258CLK + 65ms for ext. Xtal 8MHz-
+        * 11 1111  16CLK + 65ms for ext. Xtal 8MHz-
+        * 01 1111  16CLK +  0ms for ext. Xtal 8MHz-
 
-m32u4  must not enable JTAGEN to use ***
+## WARNINGS
 
-NEVER TURN OFF SPIN!!!
-
+* m324p must not enable DWEN to use for normal use (I only have avrisp2
+but not avr-ice3!)
+* m32u4 must not enable JTAGEN to use for normal use (I only have avrisp2
+but not avr-ice3!)
+* NEVER TURN OFF SPIEN!!!
 
 ## Memory size
 
