@@ -1,4 +1,4 @@
-# AVR resources for ATmega32u4
+# Resources for USB AVR chips
 
 <!---
 vim: tw=74 ai ts=4 sts=4 expandtab:
@@ -13,16 +13,20 @@ Some related topics are in separate pages:
 * [basics for AVR GCC](avr-gcc).
 * [pinout of Teensy and list of ATmega32u4 boards](Teensy).
 
-## Chips and board:
+## USB enabled AVR chips and board:
 
 * ATmega8u2  Flash  8KiB
-    * Board: Arduino UNO serial
+    * Board: Arduino UNO R2 serial 
+* ATmega16u2  Flash  16KiB
+    * Board: Arduino UNO R3 serial 
 * ATmega32u4 Flash 32KiB
-    * Board: Teensy, Arduino Leonardo, pro micro, Arduino micro
-* AT90USB1287 Flash 128KiB
-    * Board: AT90USBKEY2
+    * Board: Teensy1.0, Teensy2.0, Arduino Leonardo, pro micro, Arduino micro, many badusb usb virtual keyboard (16MHz)
+* AT90USB1286 Flash 128KiB -- discont. from 2019?
+    * Board: Teensy2.0++ (16MHz)
+* AT90USB1287 Flash 128KiB -- USB OTG support
+    * Board: AT90USBKEY2  (8MHz)
 
-## Programming approaches for ATmega32u4
+## Programming USB enabled AVR chips
 
 Hardware USB enabled AVR chips can be programmed in 3 ways:
 
@@ -30,12 +34,12 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
     * No bootloader on chip.  Just hardware! (MOSI/MISO/...)
     * Host program on PC: avrdude
     	* [AVR910](http://www.atmel.com/Images/Atmel-0943-In-System-Programming_ApplicationNote_AVR910.pdf)
-    * Programming hardware (ISP):
+    * Programming hardware (ISP programmer):
+        * AVRISP mkII (-c avrisp2)
         * FT232 based ISP (My toy) https://github.com/osamuaoki/avrdude-friend (-c ttl232r)
         * Arduino based ISP (old AVR-ISP-like)
 			* https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
     		* Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
-        * AVRISP mkII (-c avrisp2)
 * USB connections -- Requires bootloader code on chip
 	* CDC Class USB AVR Bootloader (Communications Device Class)
     	* Board: Leonardo bootloader
