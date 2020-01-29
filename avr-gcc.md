@@ -31,10 +31,10 @@ files.
 
 It's reside in `/usr/lib/avr/include/`.
 
-### Key header file contents:
+### Hardware relared header file contents:
 
 * `#include <avr/iom32u4.h>`  ATmega32U4
-    * include via `#include <avr/io.h>`
+    * include via `#include <avr/io.h>` --- At least this is needed!
 * `#include <avr/sfr_defs.h>` AVR system register access
 * `#include <util/twi.h>`     TWI access
 
