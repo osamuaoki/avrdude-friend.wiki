@@ -4,19 +4,28 @@
 
 ## Historical context
 
-The Debian package for the arduino package has been in the relatively old
-version (1.05).  The DFSG compliance of the support libraries for some ARM
-based systems seems to be one of the root cause for this problem.
-
-The patch for the teensy support is based on the newer upstream releases
-(1.0.6, 1.8.0, 1.8.1) of the arduino package.
-
 Very old (pre 1.0) version of the arduino package used to use `*.pde` for
 its sketch file name.  Now, the newer (post 1.0) arduino package uses
 `*.ino` for its sketch file name.
 
+The Debian package for the arduino package has been in the relatively old
+version (1.05).
+
+The patch for the teensy support is based on the newer upstream releases
+(1.0.6, 1.8.0, 1.8.1) of the arduino package.
+
 The schism of code base between [arduino.cc](https://www.arduino.cc) and
 [arduino.org](http://www.arduino.org) has been resolved from 1.8.*.
+
+Newer Arduino upstream source tree comes with many binary blobs for some ARM based systems etc.  So packaging as a Debian system package is too much efforts and updating of the Debian package for the arduino package is completely stalled.
+
+Since upstream releases user installable binary, using it as user is realistic path forward.
+
+* https://www.arduino.cc/en/Guide/Linux
+* You don't need to install older java.  Just use the latest system one.
+* https://wiki.debian.org/Arduino
+* https://github.com/keyboardio/Kaleidoscope/wiki/Install-Arduino-support-on-Linux
+* https://github.com/arduino/Arduino/wiki/Building-Arduino
 
 ## Sketch
 
