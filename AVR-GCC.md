@@ -1,4 +1,4 @@
-# Hints for AVR GCC
+# AVR GCC
 
 <!---
 vim: tw=74 ai ts=4 sts=4 expandtab:
