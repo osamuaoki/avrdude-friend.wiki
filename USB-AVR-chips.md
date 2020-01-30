@@ -88,12 +88,21 @@ Fuse calculator:
 
 See more on [AVR fuses](AVR-fuse)
 
-### LUFA related resources
+## LUFA
 
-* WEB: http://fourwalledcubicle.com/LUFA.php
+LUFA is licensed under the MIT license.
+
+* The latest LUFA release: http://www.fourwalledcubicle.com/LUFA.php
     * GIT: https://github.com/abcminiuser/lufa
+    * [LUFA Library Documentation (170418)](http://www.fourwalledcubicle.com/files/LUFA/Doc/170418/html/)
 * Tutorial: http://fourwalledcubicle.com/AVRArticles.php
     * GIT: https://github.com/abcminiuser/avr-tutorials
+
+LUFA seems to be preferred library over:
+
+* Atmel USB AVR Stack (Atmel Inc.)
+* PJRC Teensy Stack (Paul Stoffregen)
+* V-USB (Objective Development) -- USB on serual AVR
 
 hid_bootloader_cli in LUFA is modified Teensy CLI.  This should be good drop in replacement (except for ARM based teensy 3 support etc.)
 
@@ -102,7 +111,4 @@ FYI: "Let’s shorten the bootloader time of the Leonardo/Micro/Esplora": http:/
 I have made updated bootloader cli based on the newer teensy_loader_cli to support
 LUFA HID bootloader with hid_bootloader_cli as
 https://github.com/osamuaoki/teensy_loader_cli
-
-
-
 
