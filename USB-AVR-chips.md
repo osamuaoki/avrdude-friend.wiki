@@ -1,17 +1,10 @@
-# Resources for USB AVR chips
+# USB AVR chips
 
 <!---
 vim: tw=74 ai ts=4 sts=4 expandtab:
 -->
 
 Here are memos on AVRs with focus on newer hardware USB chips.
-
-Some related topics are in separate pages:
-
-* [basics for Arduino](Arduino).
-* [basics for serial based AVR ATmega328](ATmega328).
-* [basics for AVR GCC](avr-gcc).
-* [pinout of Teensy and list of ATmega32u4 boards](Teensy).
 
 ## USB enabled AVR chips and board:
 
