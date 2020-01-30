@@ -82,7 +82,11 @@ FYI: ATmega328 on Arduino Uno R3 comes with optimized 512B optiboot serial line 
 
 ## EEPROM (Fuse)
 
-See [AVR fuses](fuse)
+Fuse calculator:
+
+* http://www.engbedded.com/fusecalc/
+
+See more on [AVR fuses](AVR-fuse)
 
 ### LUFA related resources
 
