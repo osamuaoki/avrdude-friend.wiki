@@ -6,8 +6,8 @@ vim: tw=74 ai ts=4 sts=4 expandtab:
 
 Here are memos on AVR chips.
 
-* [basics for serial AVR chips](serial-AVR-chips).
-* [basics for USB AVR chips](USB-AVR-chips).
-* [basics for AVR GCC](avr-gcc).
-* [basics for Arduino](Arduino).
+* [Serial AVR chips](Serial-AVR-chips), e.g., ATmega32u4.
+* [USB AVR chips](USB-AVR-chips), e.g., ATmega328p
+* [AVR GCC](AVR-GCC).
+* [Arduino](Arduino).
 * [pinout of Teensy and list of ATmega32u4 boards](Teensy).
