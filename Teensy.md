@@ -84,8 +84,19 @@ TXD 4 Orange -> RESET (5 pin)   16　RESET     RST
 RXD 5 Yellow -> SCK   (3 pin)   3   SCK       PB1
 RTS 6 Green  -> MISO  (1 pin)   5   MISO      PB3
 ```
+## ISP
 
+Hardware SPI based Flash programming access are referred in 3 ways, confusing but the same things:
 
+* In-system programming (ISP) -- AVR terminology
+* In-Circuit Serial Programming (ICSP) -- Arduino board header
+* Serial peripheral interface (SPI) -- Interface hardware
+
+Here SPI (serial peripheral interface) is used ti connect peripheral including serial NOR Flash memory:
+
+*   MOSI        =   Master Out  /   Slave In
+*   MISO        =   Master In   /   Slave Out
+*   SCK/SCLK    =  serial clock
 
 ## I2C IO expander
 
