@@ -30,7 +30,7 @@ Serial AVR chips can be programmed in 3 ways:
     * Host program: avrdude http://www.atmel.com/webdoc/stk500/stk500.highVoltageProgramming.html
     * Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
 
-## Programming EEPROM (Fuse)
+## EEPROM (Fuse)
 
 Fuse calculator:
 
