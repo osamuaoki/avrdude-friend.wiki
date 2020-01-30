@@ -76,9 +76,9 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 
 See [LUFA](lufa).
 
-On Windows system, you need to unstall device driver file for all but HID Class USB AVR Bootloader.
+On Windows system, you need to install device driver file for all but HID Class USB AVR Bootloader.
 
-FYI: ATmega328 on Arduino Uno R3 comes with optimized 512B optiboot serial line bootloader.
+FYI: ATmega328 on Arduino Uno R3 comes with optimized 512B optiboot serial line bootloader whitch uses the same protocol as CDC Class USB AVR Bootloader.
 
 ## EEPROM (Fuse)
 
