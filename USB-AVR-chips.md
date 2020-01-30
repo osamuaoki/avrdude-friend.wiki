@@ -14,7 +14,7 @@ Here are memos on AVRs with focus on newer hardware USB chips.
     * Board: Arduino UNO R3 serial 
 * ATmega32u4 Flash 32KiB
     * Board: Teensy1.0, Teensy2.0, Arduino Leonardo, pro micro, Arduino micro, many badusb usb virtual keyboard (16MHz)
-* AT90USB1286 Flash 128KiB -- discont. from 2019?
+* AT90USB1286 Flash 128KiB
     * Board: Teensy2.0++ (16MHz)
 * AT90USB1287 Flash 128KiB -- USB OTG support
     * Board: AT90USBKEY2  (8MHz)
