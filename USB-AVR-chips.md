@@ -74,8 +74,6 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 * High voltage programming -- last resort for bricked EEPROM chips
     * Host program: avrdude http://www.atmel.com/webdoc/stk500/stk500.highVoltageProgramming.html
 
-See [LUFA](lufa).
-
 On Windows system, you need to install device driver file for all but HID Class USB AVR Bootloader.
 
 FYI: ATmega328 on Arduino Uno R3 comes with optimized 512B optiboot serial line bootloader whitch uses the same protocol as CDC Class USB AVR Bootloader.
@@ -90,7 +88,7 @@ See more on [AVR fuses](AVR-fuse)
 
 ## LUFA
 
-LUFA is licensed under the MIT license.
+LUFA is a free AVR USB stack library and bootloader program licensed under the MIT license.
 
 * The latest LUFA release: http://www.fourwalledcubicle.com/LUFA.php
     * GIT: https://github.com/abcminiuser/lufa
