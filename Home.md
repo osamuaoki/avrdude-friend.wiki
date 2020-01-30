@@ -10,6 +10,6 @@ Here are memos on AVR chips.
 * [USB AVR chips](USB-AVR-chips), e.g., ATmega328p
 * [AVR GCC](AVR-GCC).
 * [Arduino](Arduino).
-* [USB AVR Boards](USB-AVR-Boards).
+* [USB AVR boards](USB-AVR-boards).
 
 
