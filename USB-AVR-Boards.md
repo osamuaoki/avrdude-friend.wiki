@@ -1,4 +1,4 @@
-# Teensy
+# USB AVR Boards
 
 Teensy 2.0 and 2.0++ are 8 bit AVR based USB development boards suitable
 for building the HID devices as out-of-box.
