@@ -76,17 +76,11 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 
 On Windows system, you need to install device driver file for all but HID Class USB AVR Bootloader.
 
-FYI: ATmega328 on Arduino Uno R3 comes with optimized 512B optiboot serial line bootloader whitch uses the same protocol as CDC Class USB AVR Bootloader.
+FYI: ATmega328p on Arduino Uno R3 comes with optimized 512B optiboot serial line bootloader whitch uses the same protocol as CDC Class USB AVR Bootloader.
 
-## EEPROM (Fuse)
+FYI: "Let’s shorten the bootloader time of the Leonardo/Micro/Esplora": http://www.leonardomiliani.com/en/2013/accorciamo-i-tempi-del-bootloader-della-leonardomicroesplora/
 
-Fuse calculator:
-
-* http://www.engbedded.com/fusecalc/
-
-See more on [AVR fuses](AVR-fuse)
-
-## LUFA
+### LUFA
 
 LUFA is a free AVR USB stack library and bootloader program licensed under the MIT license.
 
@@ -102,11 +96,20 @@ LUFA seems to be preferred library over:
 * PJRC Teensy Stack (Paul Stoffregen)
 * V-USB (Objective Development) -- USB on serual AVR
 
-hid_bootloader_cli in LUFA is modified Teensy CLI.  This should be good drop in replacement (except for ARM based teensy 3 support etc.)
+### `hid_bootloader_cli`
 
-FYI: "Let’s shorten the bootloader time of the Leonardo/Micro/Esplora": http://www.leonardomiliani.com/en/2013/accorciamo-i-tempi-del-bootloader-della-leonardomicroesplora/
+`hid_bootloader_cli` in LUFA is modified Teensy CLI.  This should be good drop in replacement (except for ARM based teensy 3 support etc.)
 
-I have made updated bootloader cli based on the newer teensy_loader_cli to support
-LUFA HID bootloader with hid_bootloader_cli as
-https://github.com/osamuaoki/teensy_loader_cli
+I have made updated bootloader cli based on the newer `teensy_loader_cli` to support
+LUFA HID bootloader with hid_bootloader_cli as https://github.com/osamuaoki/teensy_loader_cli
+
+## EEPROM (Fuse)
+
+Fuse calculator:
+
+* http://www.engbedded.com/fusecalc/
+
+See more on [AVR fuses](AVR-fuse)
+
+
 
