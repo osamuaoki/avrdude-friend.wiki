@@ -17,7 +17,7 @@ Fuse calculator:
 * " " = 1b (default, un-activated)
 * "X" = 0b (set, activated)
 
-## ATmega324P system
+## ATmega328P system
 
 TYPE        |C m328p|A 2000 |A Uno  |
 ------------|:-----:|:-----:|:-----:|
