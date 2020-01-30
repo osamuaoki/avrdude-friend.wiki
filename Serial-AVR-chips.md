@@ -15,7 +15,7 @@ Here are memos on AVRs with focus on old serial chips.
 
 ## Programming approaches
 
-Hardware USB enabled AVR chips can be programmed in 3 ways:
+Serial AVR chips can be programmed in 3 ways:
 
 * SPI (Serial Peripheral Interface) connection to ISP (In System Programmer)
     * Host program: avrdude
@@ -35,6 +35,8 @@ Hardware USB enabled AVR chips can be programmed in 3 ways:
 Fuse calculator:
 
 * http://www.engbedded.com/fusecalc/
+
+See more on [AVR fuses](AVR-fuse)
 
 ## Bootloader:
 
