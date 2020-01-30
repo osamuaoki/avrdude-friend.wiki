@@ -72,8 +72,9 @@ GND     6         1   GND       GND
           +---+
 ```
 
-If TTL232R is used as ISP with bit bang mode.
-http://goofing-with-computer.blogspot.jp/2014/09/ft-232r.html
+You can use [AVR ISP mk2](https://www.google.com/search?&q=avr+isp+mkii) or [Arduino Uno R3 with ISP firmware](https://www.arduino.cc/en/tutorial/arduinoISP) to write program via ISP. 
+
+Alternatively, TTL232R may be used as ISP with bit bang mode. http://goofing-with-computer.blogspot.jp/2014/09/ft-232r.html (This is not using TTL232R in its normal use of converting USB to TTL level RS232.)
 
 ```
 TTL-232R ISP    ICPS            Teensy 2.0 
