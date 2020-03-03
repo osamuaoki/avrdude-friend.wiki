@@ -44,9 +44,8 @@ See more on [AVR fuses](AVR-fuse)
 *  4KiB:  Old Arduino  bootloader
 *  512B:  optiBoot
 
-For Arduino Uno with 32KiB (optiboot):
+Let's check recent Arduino Uno/Nano
 
-* 4KiB firmware: -U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m (UNO)
 ```
 $ sudo avrdude -p  ATmega328P -c ttl232r -n -F  -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h -U lock:r:-:r
 
@@ -100,7 +99,15 @@ This means (1==unchecked!)
 
 Here you see Optiboot in action!
 
-Use Uploader: dfu-programmer (Linux/Mac), FLIP (Windows)
+You can set fuse to match bootloader size:
+
+* For 512B bootloader:`-U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m`
+
+* For 4KiB bootloade: `-U lfuse:w:0xff:m -U hfuse:w:0xd8:m -U efuse:w:0xff:m`
+
+## Uploader
+
+Use `dfu-programmer` (Linux/Mac), `FLIP` (Windows) to program via Serial connection with help of the bootloader code.
 
 
 
