@@ -101,13 +101,13 @@ Here you see Optiboot in action!
 
 You can set fuse to match bootloader size:
 
-* For 512B bootloader:`-U lfuse:w:0xff:m -U hfuse:w:0xde:m -U efuse:w:0xff:m`
+* For 512B bootloader:`-U efuse:w:0xfd:m -U hfuse:w:0xde:m -U lfuse:w:0xff:m`
+* For 4KiB bootloade: `-U efuse:w:0xfd:m -U hfuse:w:0xd8:m -U lfuse:w:0xff:m`
 
-* For 4KiB bootloade: `-U lfuse:w:0xff:m -U hfuse:w:0xd8:m -U efuse:w:0xff:m`
-
-## Uploader
+## Serial Uploader
 
 Use `dfu-programmer` (Linux/Mac), `FLIP` (Windows) to program via Serial connection with help of the bootloader code.
+Newer `avrdude` seems to support serial upload with help of the bootloader code, too.
 
 
 
