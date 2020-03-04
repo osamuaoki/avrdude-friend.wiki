@@ -24,8 +24,8 @@ Serial AVR chips can be programmed in 3 ways:
         * Arduino based ISP (The best known method) https://www.arduino.cc/en/Tutorial/ArduinoISP running ISP sketch https://github.com/rsbohn/arduinoisp (-c avrisp)
         * AVRISP mkII (-c avrisp2)
 * Serial connections -- Requires bootloader code on chip
-    * native ATmega328p boot loader, host: dfu-programmer or flip(win)
-    * optiboot boot loader, host: dfu-programmer or flip(win)
+    * native ATmega328p boot loader, host: `avrdude  ... -carduino ...`
+    * optiboot boot loader, host: `avrdude  ... -carduino ...`
 * High voltage programming -- last resort for bricked EEPROM chips
     * Host program: avrdude http://www.atmel.com/webdoc/stk500/stk500.highVoltageProgramming.html
     * Hardware (ISP): ARDUINO UNO based http://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/
@@ -106,8 +106,7 @@ You can set fuse to match bootloader size:
 
 ## Serial Uploader
 
-Use `dfu-programmer` (Linux/Mac), `FLIP` (Windows) to program via Serial connection with help of the bootloader code.
-Newer `avrdude` seems to support serial upload with help of the bootloader code, too.
+Use `avrdude` with `-carduino` to program via Serial connection with help of the arduino bootloader code.
 
 
 
