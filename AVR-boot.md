@@ -202,7 +202,6 @@ atmega32u4 seems to be either 32KB full image or 4KB image.
 
 * https://docs.qmk.fm/#/newbs_flashing
 * https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/32U4Note.pdf
-* https://ehbtj.com/electronics/arduino-leonardo-speed-up-boot-time/
 * https://www.pololu.com/docs/0J61/9
 
  --> Caterina is 4KB CDC bootloader for ATmega32u4
