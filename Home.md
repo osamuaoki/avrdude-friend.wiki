@@ -11,5 +11,6 @@ Here are memos on AVR chips.
 * [AVR GCC](AVR-GCC).
 * [Arduino](Arduino).
 * [USB AVR boards](USB-AVR-boards).
+* [USB Bootloader data](AVR-boot).
 
 
