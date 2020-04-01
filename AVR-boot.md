@@ -97,7 +97,7 @@ Thus is essentially CDC
 ```
 ## nanoBoot HID bootloader
 
-For ATMega32U4
+For ATMega32U4 16MHz Ext. Xtal
 
 * https://github.com/volium/nanoBoot --- upstream
 
