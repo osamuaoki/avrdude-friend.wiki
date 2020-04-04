@@ -130,7 +130,7 @@ In the above:
 * TEENSY: PJRC Teensy 2.0 (Genuine)
 * T Comp.: Generic Teensy 2.0 compatible board as is (w/o bootloader)
 * T LUFA: Generic Teensy 2.0 compatible board loaded with LUFA HID bootloader
-* T nanoB: Generic Teensy 2.0 compatible board loaded with nanoBoot HID bootloader
+* T nanoB: Generic Teensy 2.0 compatible board loaded with nanoBoot HID bootloader [nanoBoot 512B version](https://github.com/osamuaoki/nanoBoot)
 
 Acronyms:
 
